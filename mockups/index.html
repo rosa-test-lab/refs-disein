@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>refs-disein — UI Mockups</title>
+<style>
+  :root {
+    --bg: #0b0b0e;
+    --surface: #14141a;
+    --card: #1e1e27;
+    --border: #2a2a38;
+    --accent: #c084fc;
+    --accent2: #f472b6;
+    --accent3: #67e8f9;
+    --text: #f4f4f8;
+    --text-muted: #8888a4;
+    --success: #4ade80;
+    --phone-w: 320px;
+    --phone-h: 650px;
+    --radius: 44px;
+    --bezel: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 72px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(192,132,252,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--text) 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    max-width: 520px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 64px;
+  }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .pill.accent { border-color: rgba(192,132,252,.4); color: var(--accent); background: rgba(192,132,252,.08); }
+  .pill.pink   { border-color: rgba(244,114,182,.4); color: var(--accent2); background: rgba(244,114,182,.08); }
+  .pill.cyan   { border-color: rgba(103,232,249,.4); color: var(--accent3); background: rgba(103,232,249,.08); }
+
+  /* ─── DUAL-PHONE SHOWCASE ─── */
+  .showcase {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    padding: 0 24px 96px;
+    flex-wrap: wrap;
+  }
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .phone-label {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .phone {
+    width: var(--phone-w);
+    height: var(--phone-h);
+    background: #0a0a0d;
+    border-radius: var(--radius);
+    border: var(--bezel) solid #1c1c24;
+    box-shadow:
+      0 0 0 1px #2e2e40,
+      inset 0 0 0 1px #111118,
+      0 40px 100px rgba(0,0,0,.8),
+      0 8px 32px rgba(0,0,0,.6);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  /* Dynamic island */
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 14px; left: 50%;
+    transform: translateX(-50%);
+    width: 90px; height: 28px;
+    background: #0a0a0d;
+    border-radius: 20px;
+    z-index: 100;
+    box-shadow: 0 0 0 1px #1c1c24;
+  }
+  .phone iframe {
+    width: 100%; height: 100%;
+    border: none;
+    border-radius: calc(var(--radius) - var(--bezel));
+  }
+  /* offset for visual depth */
+  .phone-wrap:nth-child(1) { transform: translateY(20px); }
+  .phone-wrap:nth-child(2) { transform: translateY(-20px); }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    text-align: center;
+    padding: 80px 24px 40px;
+  }
+  .section-header h2 {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+  .section-header p { color: var(--text-muted); font-size: .95rem; max-width: 480px; margin: 0 auto; }
+
+  /* ─── SCREEN GRID ─── */
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px 28px;
+    padding: 0 40px 120px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .screen-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .screen-card:hover .mini-phone { transform: scale(1.03) translateY(-4px); }
+  .mini-phone {
+    width: 220px;
+    height: 450px;
+    background: #0a0a0d;
+    border-radius: 36px;
+    border: 9px solid #1c1c24;
+    box-shadow:
+      0 0 0 1px #2e2e40,
+      0 24px 64px rgba(0,0,0,.7);
+    overflow: hidden;
+    position: relative;
+    transition: transform .25s ease;
+    flex-shrink: 0;
+  }
+  .mini-phone::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 64px; height: 20px;
+    background: #0a0a0d;
+    border-radius: 12px;
+    z-index: 100;
+    box-shadow: 0 0 0 1px #1c1c24;
+  }
+  .mini-phone iframe {
+    width: 145%;
+    height: 145%;
+    transform: scale(.69);
+    transform-origin: top left;
+    border: none;
+  }
+  .screen-info { text-align: center; }
+  .screen-info h3 { font-size: .95rem; font-weight: 600; margin-bottom: 4px; }
+  .screen-info p  { font-size: .8rem; color: var(--text-muted); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: .8rem;
+  }
+  footer strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-eyebrow">Frontend Mockups · v0.1</div>
+  <h1>refs-disein</h1>
+  <p>A Pinterest-powered creative reference gallery for visual artists, nail art enthusiasts, clothing designers and hair stylists.</p>
+  <div class="pill-row">
+    <span class="pill accent">Jetpack Compose</span>
+    <span class="pill accent">Material 3</span>
+    <span class="pill">Kotlin</span>
+    <span class="pill">Room + SQLCipher</span>
+    <span class="pill pink">ML Kit · TFLite</span>
+    <span class="pill">Paging 3</span>
+    <span class="pill cyan">Pinterest API v5</span>
+    <span class="pill">Hilt · MVVM</span>
+    <span class="pill">Offline-first</span>
+  </div>
+
+  <!-- DUAL-PHONE SHOWCASE -->
+  <div class="showcase">
+    <div class="phone-wrap">
+      <div class="phone">
+        <iframe src="screen-gallery.html" title="Gallery Screen" scrolling="no"></iframe>
+      </div>
+      <span class="phone-label">Gallery · Browse</span>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <iframe src="screen-detail.html" title="Image Detail" scrolling="no"></iframe>
+      </div>
+      <span class="phone-label">Image Detail</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ALL SCREENS ─── -->
+<div class="section-header">
+  <h2>All Screens</h2>
+  <p>Nine interactive mockups covering the full app experience from gallery to portfolio tracking.</p>
+</div>
+
+<div class="screens-grid">
+
+  <a class="screen-card" href="screen-gallery.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-gallery.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Gallery Home</h3>
+      <p>Staggered image grid · category chips · search · FAB import</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-categories.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-categories.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Category Browser</h3>
+      <p>Expandable taxonomy tree · Art · Nails · Hair · Fashion</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-detail.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-detail.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Image Detail</h3>
+      <p>Full-screen view · tag chips · ML labels · share actions</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-pinterest.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-pinterest.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Pinterest Boards</h3>
+      <p>OAuth-linked boards · pins grid · sync status</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-portfolio.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-portfolio.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Portfolio</h3>
+      <p>Progress timeline · version chains · notes</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-before-after.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-before-after.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Before / After</h3>
+      <p>Slider reveal comparison · pinch-to-zoom · export JPEG</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-search.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-search.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Search &amp; Filter</h3>
+      <p>Full-text search · multi-tag filter chips · sort options</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-classifier.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-classifier.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>ML Classifier</h3>
+      <p>Auto-tag results · confidence bars · manual override sheet</p>
+    </div>
+  </a>
+
+  <a class="screen-card" href="screen-settings.html" target="_blank">
+    <div class="mini-phone">
+      <iframe src="screen-settings.html" scrolling="no" tabindex="-1"></iframe>
+    </div>
+    <div class="screen-info">
+      <h3>Settings &amp; Privacy</h3>
+      <p>Biometric lock · offline mode · data export &amp; wipe</p>
+    </div>
+  </a>
+
+</div>
+
+<footer>
+  <strong>refs-disein</strong> &nbsp;·&nbsp; Frontend Mockups &nbsp;·&nbsp; Phase 0 reference &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>

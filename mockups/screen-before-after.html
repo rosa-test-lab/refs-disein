@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Before / After</title>
+<style>
+:root{--bg:#0b0b0e;--surface:#14141a;--card:#1e1e27;--border:#2a2a38;--accent:#c084fc;--accent2:#f472b6;--text:#f4f4f8;--muted:#8888a4;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--text);}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;position:relative;}
+.status{height:42px;padding:10px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.6);flex-shrink:0;position:absolute;top:0;left:0;right:0;z-index:10;}
+.status-right{display:flex;gap:6px;align-items:center;}
+
+/* topbar overlay */
+.topbar{position:absolute;top:0;left:0;right:0;padding:44px 16px 12px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(rgba(0,0,0,.8),transparent);z-index:5;}
+.back{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.title-pill{background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:5px 14px;font-size:12px;font-weight:700;}
+.export-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;border-radius:10px;padding:6px 12px;font-size:11px;font-weight:800;}
+
+/* comparison area */
+.compare-wrap{flex:1;position:relative;overflow:hidden;}
+/* before (full) */
+.before-img{position:absolute;inset:0;}
+.before-img svg{width:100%;height:100%;}
+/* after clipped */
+.after-img{position:absolute;inset:0;clip-path:inset(0 40% 0 0);}
+.after-img svg{width:100%;height:100%;}
+/* divider line */
+.divider{position:absolute;top:0;bottom:0;left:60%;width:2px;background:rgba(255,255,255,.8);z-index:4;box-shadow:0 0 10px rgba(255,255,255,.3);}
+.handle{position:absolute;top:50%;left:60%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;z-index:5;font-size:14px;cursor:ew-resize;box-shadow:0 2px 12px rgba(0,0,0,.4);}
+/* labels */
+.label-before{position:absolute;bottom:16px;left:10px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);border-radius:8px;padding:4px 10px;font-size:10px;font-weight:700;z-index:3;}
+.label-after{position:absolute;bottom:16px;right:10px;background:rgba(192,132,252,.3);backdrop-filter:blur(4px);border-radius:8px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--accent);z-index:3;}
+
+/* bottom sheet */
+.sheet{background:var(--bg);border-top-left-radius:24px;border-top-right-radius:24px;padding:16px 16px 90px;flex-shrink:0;}
+.handle-bar{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 14px;}
+.sheet-title{font-size:14px;font-weight:800;margin-bottom:4px;}
+.sheet-meta{font-size:11px;color:var(--muted);margin-bottom:12px;}
+
+/* version timeline */
+.ver-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;}
+.ver-row::-webkit-scrollbar{display:none;}
+.ver-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;cursor:pointer;}
+.ver-thumb{width:50px;height:50px;border-radius:10px;overflow:hidden;border:2px solid transparent;}
+.ver-thumb.sel{border-color:var(--accent);}
+.ver-thumb svg{width:100%;height:100%;}
+.ver-label{font-size:9px;color:var(--muted);font-weight:600;}
+.ver-label.sel{color:var(--accent);}
+.connecting-line{height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin:0 4px;flex:1;align-self:center;margin-top:-18px;}
+
+.action-row{display:flex;gap:8px;}
+.btn{flex:1;padding:11px;border-radius:12px;font-size:11px;font-weight:700;text-align:center;cursor:pointer;}
+.btn-export{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;}
+.btn-note{background:var(--card);border:1px solid var(--border);color:var(--text);}
+
+.bottomnav{position:absolute;bottom:0;left:0;right:0;height:68px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding-bottom:8px;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:var(--muted);font-weight:600;cursor:pointer;flex:1;}
+.nav-item.active{color:var(--accent);}
+.nav-icon{font-size:20px;line-height:1;}
+</style>
+</head>
+<body>
+<div class="screen">
+  <!-- compare area -->
+  <div class="compare-wrap">
+    <!-- before -->
+    <div class="before-img">
+      <svg viewBox="0 0 320 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs>
+        <rect width="320" height="340" fill="url(#bg1)"/>
+        <circle cx="100" cy="120" r="55" fill="rgba(255,255,255,.08)"/>
+        <circle cx="220" cy="160" r="40" fill="rgba(255,255,255,.06)"/>
+        <text x="160" y="250" text-anchor="middle" font-size="50" fill="rgba(255,255,255,.5)">💅</text>
+        <text x="160" y="310" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.4)">January 2026</text>
+      </svg>
+    </div>
+    <!-- after -->
+    <div class="after-img">
+      <svg viewBox="0 0 320 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#f9a8d4"/></linearGradient></defs>
+        <rect width="320" height="340" fill="url(#bg2)"/>
+        <circle cx="100" cy="100" r="60" fill="rgba(255,255,255,.12)"/>
+        <circle cx="230" cy="180" r="48" fill="rgba(255,255,255,.09)"/>
+        <text x="160" y="250" text-anchor="middle" font-size="50" fill="rgba(255,255,255,.7)">💅</text>
+        <text x="160" y="310" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.5)">March 2026</text>
+      </svg>
+    </div>
+    <!-- slider -->
+    <div class="divider"></div>
+    <div class="handle">↔</div>
+    <div class="label-before">Before</div>
+    <div class="label-after">After</div>
+  </div>
+
+  <!-- top overlay -->
+  <div class="topbar">
+    <div class="back">‹</div>
+    <div class="title-pill">Before / After</div>
+    <div class="export-btn">⬆ Export</div>
+  </div>
+
+  <!-- status bar -->
+  <div class="status">
+    <span>9:41</span>
+    <div class="status-right"><svg width="15" height="11" viewBox="0 0 15 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="currentColor" opacity=".5"/><rect x="4" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".7"/><rect x="8" y="1" width="3" height="10" rx="1" fill="currentColor" opacity=".9"/><rect x="12" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><span>5G</span></div>
+  </div>
+
+  <!-- bottom sheet -->
+  <div class="sheet">
+    <div class="handle-bar"></div>
+    <div class="sheet-title">Ombré Nail Journey</div>
+    <div class="sheet-meta">v1 → v4 · 3 months progress</div>
+
+    <!-- version selector -->
+    <div class="ver-row">
+      <div class="ver-item">
+        <div class="ver-thumb sel"><svg viewBox="0 0 50 50"><rect width="50" height="50" fill="#4c1d95"/><text x="25" y="33" text-anchor="middle" font-size="20">💅</text></svg></div>
+        <div class="ver-label sel">v1 Jan</div>
+      </div>
+      <div style="height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));flex:1;align-self:center;margin-bottom:14px;"></div>
+      <div class="ver-item">
+        <div class="ver-thumb"><svg viewBox="0 0 50 50"><rect width="50" height="50" fill="#6d28d9"/><text x="25" y="33" text-anchor="middle" font-size="20">💅</text></svg></div>
+        <div class="ver-label">v2 Feb</div>
+      </div>
+      <div style="height:2px;background:var(--border);flex:1;align-self:center;margin-bottom:14px;"></div>
+      <div class="ver-item">
+        <div class="ver-thumb"><svg viewBox="0 0 50 50"><rect width="50" height="50" fill="#7c3aed"/><text x="25" y="33" text-anchor="middle" font-size="20">💅</text></svg></div>
+        <div class="ver-label">v3 Mar</div>
+      </div>
+      <div style="height:2px;background:var(--border);flex:1;align-self:center;margin-bottom:14px;"></div>
+      <div class="ver-item">
+        <div class="ver-thumb"><svg viewBox="0 0 50 50"><rect width="50" height="50" fill="#c084fc"/><text x="25" y="33" text-anchor="middle" font-size="20">💅</text></svg></div>
+        <div class="ver-label">v4 Now</div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <div class="btn btn-export">⬆ Export JPEG</div>
+      <div class="btn btn-note">📝 Add Note</div>
+    </div>
+  </div>
+
+  <div class="bottomnav">
+    <div class="nav-item"><span class="nav-icon">⊞</span><span>Gallery</span></div>
+    <div class="nav-item"><span class="nav-icon">⊟</span><span>Browse</span></div>
+    <div class="nav-item"><span class="nav-icon">◈</span><span>Pinterest</span></div>
+    <div class="nav-item active"><span class="nav-icon">◉</span><span>Portfolio</span></div>
+    <div class="nav-item"><span class="nav-icon">◎</span><span>Settings</span></div>
+  </div>
+</div>
+</body>
+</html>
