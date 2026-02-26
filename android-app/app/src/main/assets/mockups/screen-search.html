@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Search & Filter</title>
+<style>
+:root{--bg:#0b0b0e;--surface:#14141a;--card:#1e1e27;--border:#2a2a38;--accent:#c084fc;--accent2:#f472b6;--accent3:#67e8f9;--text:#f4f4f8;--muted:#8888a4;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;position:relative;}
+.status{height:42px;padding:10px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;}
+.status-right{display:flex;gap:6px;align-items:center;}
+.battery{width:22px;height:11px;border:1.5px solid var(--muted);border-radius:2px;position:relative;}
+.battery::after{content:'';position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:3px;height:5px;background:var(--muted);border-radius:0 1px 1px 0;}
+.battery-fill{background:var(--muted);height:100%;width:70%;border-radius:1px;}
+.topbar{padding:8px 16px 10px;flex-shrink:0;}
+
+/* search bar */
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--accent);border-radius:16px;padding:10px 14px;margin-bottom:10px;}
+.search-bar input{background:none;border:none;outline:none;color:var(--text);font-size:14px;flex:1;font-family:inherit;}
+.search-bar input::placeholder{color:var(--muted);}
+.search-icon{color:var(--accent);flex-shrink:0;}
+.clear-btn{color:var(--muted);font-size:14px;cursor:pointer;}
+
+/* filter toggle row */
+.filter-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.filter-label{font-size:11px;color:var(--muted);font-weight:600;}
+.logic-toggle{display:flex;gap:0;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.logic-btn{padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;color:var(--muted);}
+.logic-btn.on{background:var(--accent);color:#0b0b0e;}
+
+/* filter chips */
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+.fchip{padding:5px 11px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid var(--border);color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px;}
+.fchip.active{border-color:rgba(192,132,252,.4);color:var(--accent);background:rgba(192,132,252,.1);}
+.fchip.active2{border-color:rgba(244,114,182,.4);color:var(--accent2);background:rgba(244,114,182,.1);}
+.fchip .x{font-size:10px;opacity:.7;}
+
+/* sort row */
+.sort-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 0 4px;}
+.sort-row::-webkit-scrollbar{display:none;}
+.sort-btn{padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--border);color:var(--muted);white-space:nowrap;flex-shrink:0;cursor:pointer;}
+.sort-btn.active{border-color:var(--accent3);color:var(--accent3);background:rgba(103,232,249,.08);}
+
+/* results */
+.results-label{font-size:10px;color:var(--muted);padding:4px 0 8px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;}
+.scroll{flex:1;overflow-y:auto;padding:0 16px 80px;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+.masonry{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.img-card{border-radius:14px;overflow:hidden;background:var(--card);position:relative;cursor:pointer;}
+.thumb{width:100%;display:block;border-radius:14px;}
+.card-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));padding:8px 10px 10px;}
+.card-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);background:rgba(192,132,252,.15);border-radius:4px;padding:2px 5px;display:inline-block;width:fit-content;margin-bottom:3px;}
+.card-title{font-size:11px;font-weight:600;color:var(--text);line-height:1.2;}
+/* highlight match */
+.match{background:rgba(192,132,252,.25);border-radius:2px;color:var(--accent);}
+
+.bottomnav{position:absolute;bottom:0;left:0;right:0;height:68px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding-bottom:8px;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:var(--muted);font-weight:600;cursor:pointer;flex:1;}
+.nav-item.active{color:var(--accent);}
+.nav-icon{font-size:20px;line-height:1;}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="status">
+    <span>9:41</span>
+    <div class="status-right">
+      <svg width="15" height="11" viewBox="0 0 15 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="currentColor" opacity=".4"/><rect x="4" y="2.5" width="3" height="8.5" rx="1" fill="currentColor" opacity=".6"/><rect x="8" y="1" width="3" height="10" rx="1" fill="currentColor" opacity=".8"/><rect x="12" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg>
+      <span>5G</span>
+      <div class="battery"><div class="battery-fill"></div></div>
+    </div>
+  </div>
+  <div class="topbar">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search…" value="gradient nail" readonly/>
+      <span class="clear-btn">✕</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">FILTERS</span>
+      <div class="logic-toggle">
+        <div class="logic-btn on">AND</div>
+        <div class="logic-btn">OR</div>
+      </div>
+    </div>
+    <div class="filter-chips">
+      <div class="fchip active">💅 Nail Art <span class="x">✕</span></div>
+      <div class="fchip active2">Gradient <span class="x">✕</span></div>
+      <div class="fchip">⭐ Starred</div>
+      <div class="fchip">🔒 Private</div>
+    </div>
+    <div class="sort-row">
+      <div class="sort-btn active">↓ Newest</div>
+      <div class="sort-btn">↑ Oldest</div>
+      <div class="sort-btn">⭐ Rating</div>
+      <div class="sort-btn">🏷 Category</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="results-label">12 results for "gradient nail"</div>
+    <div class="masonry">
+      <div class="img-card" style="grid-row:span 2;">
+        <svg class="thumb" viewBox="0 0 150 280" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#f9a8d4"/></linearGradient></defs>
+          <rect width="150" height="280" fill="url(#s1)"/>
+          <ellipse cx="75" cy="110" rx="38" ry="52" fill="rgba(255,255,255,.12)"/>
+          <text x="75" y="240" text-anchor="middle" font-size="28" fill="rgba(255,255,255,.7)">💅</text>
+        </svg>
+        <div class="card-overlay">
+          <span class="card-tag">Nail Art</span>
+          <span class="card-title">Ombré <span class="match">Gradient</span> Gel</span>
+        </div>
+      </div>
+      <div class="img-card">
+        <svg class="thumb" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#831843"/><stop offset="100%" stop-color="#fda4af"/></linearGradient></defs>
+          <rect width="150" height="130" fill="url(#s2)"/>
+          <text x="75" y="80" text-anchor="middle" font-size="28" fill="rgba(255,255,255,.7)">💅</text>
+        </svg>
+        <div class="card-overlay">
+          <span class="card-tag">Nail Art</span>
+          <span class="card-title">French + <span class="match">Gradient</span></span>
+        </div>
+      </div>
+      <div class="img-card">
+        <svg class="thumb" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s3" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0e7490"/><stop offset="100%" stop-color="#c084fc"/></linearGradient></defs>
+          <rect width="150" height="130" fill="url(#s3)"/>
+          <text x="75" y="80" text-anchor="middle" font-size="28" fill="rgba(255,255,255,.7)">💅</text>
+        </svg>
+        <div class="card-overlay">
+          <span class="card-tag">Nail Art</span>
+          <span class="card-title">Ocean <span class="match">Gradient</span></span>
+        </div>
+      </div>
+      <div class="img-card" style="grid-row:span 2;">
+        <svg class="thumb" viewBox="0 0 150 260" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#c084fc"/></linearGradient></defs>
+          <rect width="150" height="260" fill="url(#s4)"/>
+          <text x="75" y="200" text-anchor="middle" font-size="28" fill="rgba(255,255,255,.7)">💅</text>
+        </svg>
+        <div class="card-overlay">
+          <span class="card-tag">Nail Art</span>
+          <span class="card-title">Mint <span class="match">Gradient</span> Marble</span>
+        </div>
+      </div>
+      <div class="img-card">
+        <svg class="thumb" viewBox="0 0 150 115" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="s5" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>
+          <rect width="150" height="115" fill="url(#s5)"/>
+          <text x="75" y="72" text-anchor="middle" font-size="28" fill="rgba(255,255,255,.7)">💅</text>
+        </svg>
+        <div class="card-overlay">
+          <span class="card-tag">Nail Art</span>
+          <span class="card-title">Galaxy <span class="match">Gradient</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottomnav">
+    <div class="nav-item active"><span class="nav-icon">⊞</span><span>Gallery</span></div>
+    <div class="nav-item"><span class="nav-icon">⊟</span><span>Browse</span></div>
+    <div class="nav-item"><span class="nav-icon">◈</span><span>Pinterest</span></div>
+    <div class="nav-item"><span class="nav-icon">◉</span><span>Portfolio</span></div>
+    <div class="nav-item"><span class="nav-icon">◎</span><span>Settings</span></div>
+  </div>
+</div>
+</body>
+</html>

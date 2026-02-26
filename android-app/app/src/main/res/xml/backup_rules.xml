@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Explicitly exclude sensitive data from auto-backup.
+    Tokens and encrypted DB should never leave the device.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="pinterest_tokens.xml" />
+    <exclude domain="database"   path="refs_design.db" />
+    <exclude domain="database"   path="refs_design.db-wal" />
+    <exclude domain="database"   path="refs_design.db-shm" />
+    <exclude domain="file"       path="images/" />
+</full-backup-content>

@@ -1,0 +1,10 @@
+# Copy this file to local.properties and fill in your values.
+# local.properties is git-ignored — never commit it.
+
+# Android SDK path (set automatically by Android Studio)
+sdk.dir=/path/to/your/Android/Sdk
+
+# Pinterest Developer Portal credentials
+# Register at https://developers.pinterest.com/
+pinterest.client_id=YOUR_PINTEREST_CLIENT_ID
+pinterest.client_secret=YOUR_PINTEREST_CLIENT_SECRET

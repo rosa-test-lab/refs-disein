@@ -1,0 +1,96 @@
+[versions]
+agp                = "8.5.2"
+kotlin             = "2.0.21"
+kotlinxCoroutines  = "1.8.1"
+compose-bom        = "2024.10.01"
+activityCompose    = "1.9.3"
+navigationCompose  = "2.8.3"
+hilt               = "2.52"
+hiltNavigationCompose = "1.2.0"
+room               = "2.6.1"
+retrofit           = "2.11.0"
+okhttp             = "4.12.0"
+moshi              = "1.15.1"
+coil               = "3.0.4"
+paging             = "3.3.2"
+pagingCompose      = "3.3.2"
+workmanager        = "2.9.1"
+datastore          = "1.1.1"
+biometric          = "1.1.0"
+security-crypto    = "1.1.0-alpha06"
+sqlcipher          = "4.5.6"
+sqlite             = "2.4.0"
+mlkit-labeling     = "17.0.9"
+
+[libraries]
+# Compose BOM
+compose-bom        = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
+compose-ui         = { group = "androidx.compose.ui", name = "ui" }
+compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+compose-material3  = { group = "androidx.compose.material3", name = "material3" }
+compose-material3-window = { group = "androidx.compose.material3", name = "material3-window-size-class" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+
+# Activity
+activity-compose   = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# Navigation
+navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# Hilt DI
+hilt-android       = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler      = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+
+# Room
+room-runtime       = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-ktx           = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+room-paging        = { group = "androidx.room", name = "room-paging", version.ref = "room" }
+room-compiler      = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
+# SQLCipher
+sqlcipher          = { group = "net.zetetic", name = "android-database-sqlcipher", version.ref = "sqlcipher" }
+sqlite-ktx         = { group = "androidx.sqlite", name = "sqlite-ktx", version.ref = "sqlite" }
+
+# Networking
+retrofit           = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-moshi     = { group = "com.squareup.retrofit2", name = "converter-moshi", version.ref = "retrofit" }
+okhttp             = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okhttp-logging     = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+moshi              = { group = "com.squareup.moshi", name = "moshi-kotlin", version.ref = "moshi" }
+moshi-codegen      = { group = "com.squareup.moshi", name = "moshi-kotlin-codegen", version.ref = "moshi" }
+
+# Image Loading
+coil               = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
+coil-network       = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
+
+# Paging
+paging-runtime     = { group = "androidx.paging", name = "paging-runtime-ktx", version.ref = "paging" }
+paging-compose     = { group = "androidx.paging", name = "paging-compose", version.ref = "pagingCompose" }
+
+# WorkManager
+workmanager        = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "workmanager" }
+hilt-work          = { group = "androidx.hilt", name = "hilt-work", version.ref = "hiltNavigationCompose" }
+
+# DataStore
+datastore-proto    = { group = "androidx.datastore", name = "datastore", version.ref = "datastore" }
+datastore-prefs    = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# Security
+biometric          = { group = "androidx.biometric", name = "biometric-ktx", version.ref = "biometric" }
+security-crypto    = { group = "androidx.security", name = "security-crypto", version.ref = "security-crypto" }
+
+# ML Kit
+mlkit-labeling     = { group = "com.google.mlkit", name = "image-labeling", version.ref = "mlkit-labeling" }
+
+# Coroutines
+kotlinx-coroutines = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android      = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose      = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-kapt         = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
+hilt                = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+room                = { id = "androidx.room", version.ref = "room" }

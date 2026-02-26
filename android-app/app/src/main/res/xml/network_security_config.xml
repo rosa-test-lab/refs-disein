@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Default: only allow HTTPS in production -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Pinterest API: enforce HTTPS (certificate pinning added in Phase 8) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.pinterest.com</domain>
+        <domain includeSubdomains="true">pinterest.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+        <!--
+            Phase 8: add <pin-set> with Pinterest's SPKI pins here.
+            Example:
+            <pin-set expiration="2026-12-31">
+                <pin digest="SHA-256">XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=</pin>
+            </pin-set>
+        -->
+    </domain-config>
+
+    <!-- Local file assets served via WebView — allowed in dev/debug only -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

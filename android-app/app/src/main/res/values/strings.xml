@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">refs-disein</string>
+    <string name="gallery_title">My Refs</string>
+    <string name="categories_title">Browse Categories</string>
+    <string name="portfolio_title">My Portfolio</string>
+    <string name="pinterest_title">Pinterest</string>
+    <string name="settings_title">Settings &amp; Privacy</string>
+    <string name="search_hint">Search references…</string>
+    <string name="nav_gallery">Gallery</string>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_pinterest">Pinterest</string>
+    <string name="nav_portfolio">Portfolio</string>
+    <string name="nav_settings">Settings</string>
+</resources>

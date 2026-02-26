@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF0B0B0E</color>
+    <color name="surface">#FF14141A</color>
+    <color name="accent_purple">#FFC084FC</color>
+    <color name="accent_pink">#FFF472B6</color>
+    <color name="accent_cyan">#FF67E8F9</color>
+</resources>

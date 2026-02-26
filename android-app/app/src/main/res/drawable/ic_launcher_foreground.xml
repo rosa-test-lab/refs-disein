@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Gradient "R" lettermark for refs-disein -->
+    <path
+        android:fillColor="#C084FC"
+        android:pathData="M34,28 L34,80 L46,80 L46,60 L60,60 L70,80 L83,80 L72,58
+                          C78,55 82,49 82,42 C82,34 75,28 66,28 Z
+                          M46,38 L64,38 C69,38 72,41 72,44 C72,47 69,50 64,50 L46,50 Z"/>
+</vector>
